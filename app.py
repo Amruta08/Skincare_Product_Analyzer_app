@@ -16,7 +16,7 @@ load_dotenv()
 app = Flask(__name__, static_folder="static", template_folder="templates")   
 
 #pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-pytesseract.pytesseract.tesseract_cmd = r"/usr/bin/tesseract"
+#pytesseract.pytesseract.tesseract_cmd = r"/usr/bin/tesseract"
 
 API_KEY = os.getenv("GEMINI_API_KEY")
 
