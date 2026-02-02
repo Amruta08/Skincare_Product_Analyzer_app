@@ -1,0 +1,8 @@
+Flask
+google-genai
+Pillow
+pytesseract
+matplotlib
+matplotlib-venn
+python-dotenv
+gunicorn

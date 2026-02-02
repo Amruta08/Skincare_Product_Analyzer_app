@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skincare Ingredient Analyze</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-F3w7mX95PdgyTmZZMECAngseQB83DfGTowi0iMjiWaeVhAn4FJkqJByhZMI3AhiU" crossorigin="anonymous" />
+  <link rel="stylesheet" href="static/st.css" />
+</head>
+
+<body>
+  <div class="icon-bar">
+    <div>
+      <a class="logo" class="active" href="#">SkinPod</a>
+    </div>
+    <div class="inner-div">
+      <div>
+        <a class="active" href="/glossary">Glossary</a>
+      </div>
+      <div>
+        <a class="active" href="/">Analyze</a>
+      </div>
+      <div>
+        <a class="active" href="/compare">Compare</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <h2 class="text-center mb-4">🧴 Skincare Ingredient Analyzer 🧴</h2>
+    <form method="post" enctype="multipart/form-data" class="card"  style="background-color: #FFF1F2;">
+      <div class="mb-3">
+        <label class="form-label"><b>Enter Ingredients:-</b></label>
+        <textarea class="form-control" placeholder="Enter or paste ingredients list here..." name="ingredients"
+          rows="8">{{plain}}</textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"><b>Upload Product Image (Optional)</b></label>
+        <input type="file" class="form-control" name="image" accept="image/*" />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"><b>Select Your Skin Type</b></label>
+        <select name="skin_type" class="form-select">
+          <option value="Normal" {% if skin_type=='Normal' %}selected{% endif %}>Normal</option>
+          <option value="Dry" {% if skin_type=='Dry' %}selected{% endif %}>Dry</option>
+          <option value="Oily" {% if skin_type=='Oily' %}selected{% endif %}>Oily</option>
+          <option value="Sensitive" {% if skin_type=='Sensitive' %}selected{% endif %}>Sensitive</option>
+          <option value="Combination" {% if skin_type=='Combination' %}selected{% endif %}>Combination</option>
+        </select>
+      </div>
+
+
+      <div class="mb-3">
+        <label class="form-label"><b>Product Type</b></label>
+        <input type="text" class="form-control" name="product_type" placeholder="e.g. Face Wash, Moisturizer, Serum"
+          value="{{ product }}" />
+      </div>
+
+
+      <div class="text-center">
+        <button type="submit" class="btn btn-primary px-4">Analyze</button>
+      </div>
+    </form>
+
+    {% if presult %}
+    <div class="conclusion-box mt-4">
+      <h5><b>🪄 Overall Conclusion:</b></h5>
+      <p>{{ presult }}</p>
+    </div>
+    {% endif %}
+
+    <br>
+    <br>
+    {% if ingredients_table %}
+    <div class="table-container">
+      <h5><b> 🧪Ingredient Analysis</b></h5>
+      <table class="table table-striped table-bordered mt-2">
+        <thead class="table-dark">
+          <tr>
+            <th>Ingredient</th>
+            <th>Classification</th>
+            <th>Function</th>
+            <th>Use Case</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for ingr, info in ingredients_table.items() %}
+          {% if ingr != "final_conclusion" %}
+          <tr>
+            <td><b>{{ ingr }}</b></td>
+            <td>{{ info.classification }}</td>
+            <td>{{ info.function }}</td>
+            <td>{{ info.use_case }}</td>
+          </tr>
+          {% endif %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skincare Ingredient Analyze</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-F3w7mX95PdgyTmZZMECAngseQB83DfGTowi0iMjiWaeVhAn4FJkqJByhZMI3AhiU" crossorigin="anonymous" />
+  <link rel="stylesheet" href="static/st.css" />
+</head>
+
+<body>
+  <div class="icon-bar">
+    <div>
+      <a class="logo" class="active" href="#">SkinPod</a>
+    </div>
+    <div class="inner-div">
+      <div>
+        <a class="active" href="/glossary">Glossary</a>
+      </div>
+      <div>
+        <a class="active" href="/">Analyze</a>
+      </div>
+      <div>
+        <a class="active" href="/compare">Compare</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <h2 class="text-center mb-4">🧴 Compare products 🧴</h2>
+    <form method="post" enctype="multipart/form-data" class="card" style="background-color: #FFF1F2;">
+      <div class="mb-3">
+        <label class="form-label"><b>Enter Ingredients of Product 1:-</b></label>
+        <textarea class="form-control" placeholder="Enter or paste ingredients list here..." name="ingredients1"
+          rows="8">{{plain1}}</textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"><b>Upload Product1 Image (Optional)</b></label>
+        <input type="file" class="form-control" name="image1" accept="image/*" />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"><b>Enter Ingredients of Product 2</b></label>
+        <textarea class="form-control" placeholder="Enter or paste ingredients list here..." name="ingredients2"
+          rows="8">{{plain2}}</textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"><b>Upload Product 2 Image (Optional)</b></label>
+        <input type="file" class="form-control" name="image2" accept="image/*" />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"><b>Product Type</b></label>
+        <input type="text" class="form-control" name="product_type" placeholder="e.g. Face Wash, Moisturizer, Serum"
+          value="{{ product }}" />
+      </div>
+
+      <div class="text-center">
+        <button type="submit" class="btn btn-primary px-4">Compare</button>
+      </div>
+  </div>
+  </form>
+
+  {% if presult %}
+  <div class="conclusion-box mt-4">
+    <h5><b>🔍 Overall Conclusion:</b></h5>
+    <p>{{ presult }}</p>
+  </div>
+  {% endif %}
+
+  {% if image %}
+  <div class="text-center mt-4">
+    <h5><b>🔍 Common Ingredients Venn Diagram:</b></h5>
+    <img src="{{ image}}" alt="Venn Diagram" class="img-fluid mt-3" style="max-width: 500px;">
+  </div>
+  {% endif %}
+
+
+  <br>
+  <br>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,86 @@
+body {
+  background-color: #FFF7F8;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #333333;
+}
+
+.navbar {
+  background-color: #00A8A8 !important;
+}
+
+textarea {
+  resize: vertical;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.card {
+  border-radius: 12px;
+  background-color: #FFF1F2 !important;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  border: none;
+}
+
+.table th {
+  background-color: #E6FAF9 !important;
+  color: #333333 !important;
+}
+
+.table td, .table th {
+  vertical-align: middle;
+  border-color: #f2f2f2;
+}
+
+.text-center button {
+  background-color: #00A8A8;
+  border: none;
+  color: white;
+  font-weight: 500;
+  border-radius: 6px;
+  padding: 10px 18px;
+  transition: 0.2s ease;
+}
+
+.text-center button:hover {
+  background-color: #008F8F;
+}
+
+.conclusion-box {
+  background-color: #FFF1F2;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+  border-left: 5px solid #FFB6C1;
+}
+
+.icon-bar {
+  width: 100%;
+  background-color: #F7A5A5;
+  overflow: auto;
+  margin-bottom: 50px;
+  display: flex;
+  justify-content: space-between;
+  padding: 0px 10px 0px 10px;
+}
+
+.inner-div {
+  display: flex;
+  gap:50px;
+  justify-content: space-evenly;
+}
+
+.icon-bar a {
+  float: left;
+  width: 20%;
+  text-align: center;
+  padding: 12px 0;
+  color: whitesmoke;
+  font-size: 20px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.icon-bar a:hover{
+  color: lightskyblue;
+}
+
