@@ -1,6 +1,6 @@
 ## Skincare Product Analyzer app
 <p>Flask based Skincare product analyzer app which offers functionalities of AI-driven ingredient function and safety classification, skin-type suitability analysis, and visual comparison between products</p>
-<p><b>Live Demo:</b> https://landuseclassifierapp-mmccnndg4395rmcrxosj63.streamlit.app/</p>
+<p><b>Live Demo:</b> https://skincare-product-analyzer-app-1.onrender.com/</p>
 <hr/>
 
 ### Progam Ouput :-
